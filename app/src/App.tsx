@@ -239,7 +239,7 @@ export default function App({ initialData, currentPerson, partnerPerson, partner
   }
   function exportCsv() {
     const rows = [['fecha', 'persona', 'modo', 'ejercicio', 'peso_kg', 'repeticiones', 'RPE', 'descanso_seg']]
-    data.workouts.forEach(w => w.sets.forEach(s => rows.push([w.date, names[s.person], w.mode, s.exercise, String(s.weight), String(s.reps), String(s.rpe), String(s.rest)])))
+    data.workouts.forEach(w => w.sets.forEach(s => rows.push([w.date, s.participantName || names[s.person], w.mode, s.exercise, String(s.weight), String(s.reps), String(s.rpe), String(s.rest)])))
     const csv = rows.map(r => r.map(v => '"' + v.replaceAll('"', '""') + '"').join(';')).join('\n')
     const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }))
     const a = document.createElement('a'); a.href = url; a.download = 'gymlog-' + today() + '.csv'; a.click(); URL.revokeObjectURL(url)
@@ -526,5 +526,5 @@ function Metric({ label, value, detail }: { label: string; value: string; detail
 function Empty({ title, text }: { title: string; text: string }) { return <div className="empty-state"><span><Dumbbell size={22} /></span><b>{title}</b><p>{text}</p></div> }
 function Session({ workout, person, expanded = false, onDelete }: { workout: Workout; person: Person; expanded?: boolean; onDelete?: () => void }) {
   const sets = workout.sets.filter(s => s.person === person)
-  return <article className="session-row"><div className="session-date"><CalendarDays size={17} /><span>{fmt(workout.date)}</span></div><div className="session-detail"><b>{workout.mode === 'together' ? 'Entrenamiento conjunto' : 'Entrenamiento individual'}</b><small>{sets.length} series · {new Set(sets.map(s => s.exercise)).size} ejercicios · {workout.duration} min</small>{expanded && <div className="history-sets">{sets.map(s => <span key={s.id}>{s.exercise}: {s.weight} kg × {s.reps} · RPE {s.rpe}</span>)}</div>}</div><strong className="session-volume">{Math.round(vol(sets)).toLocaleString('es-ES')} kg</strong>{onDelete && <button className="icon-btn" onClick={onDelete} aria-label="Eliminar entrenamiento"><Trash2 size={16} /></button>}</article>
+  return <article className="session-row"><div className="session-date"><CalendarDays size={17} /><span>{fmt(workout.date)}</span></div><div className="session-detail"><b>{workout.mode === 'together' ? 'Entrenamiento conjunto' : 'Entrenamiento individual'}</b><small>{sets.length} series · {new Set(sets.map(s => s.exercise)).size} ejercicios · {workout.duration} min</small>{expanded && <div className="history-sets">{sets.map(s => <span key={s.id}>{s.participantName ? s.participantName + ' · ' : ''}{s.exercise}: {s.weight} kg × {s.reps} · RPE {s.rpe}</span>)}</div>}</div><strong className="session-volume">{Math.round(vol(sets)).toLocaleString('es-ES')} kg</strong>{onDelete && <button className="icon-btn" onClick={onDelete} aria-label="Eliminar entrenamiento"><Trash2 size={16} /></button>}</article>
 }
