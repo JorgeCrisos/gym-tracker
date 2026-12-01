@@ -244,3 +244,10 @@ input,select,textarea{background:#F8FAF8!important;color:#35483F!important;borde
 .exercise-thumb{overflow:hidden!important;background:#FFFFFF!important;border:1px solid #E4EAE5!important}
 .exercise-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:8px!important;background:#FFFFFF!important}
 .exercise-thumb svg{width:44px!important;height:40px!important;overflow:visible!important}
+
+/* Additional people can be assigned a set without creating a separate cloud account. */
+.add-participant{display:flex;gap:8px;margin:-4px 0 14px;align-items:center}
+.add-participant input{flex:1;min-width:0;width:100%;min-height:38px;border:1px solid #D9E4DA;border-radius:8px;background:#F4F8F5;color:#34443E;padding:8px 11px;font-size:11px}
+.add-participant .outline-btn{white-space:nowrap;min-height:38px}
+.person-pills button.selected.guest{border-color:#A9CDB8!important;color:#527C68!important;background:#E5F1E8!important}
+@media(max-width:680px){.add-participant{align-items:stretch}.add-participant .outline-btn{padding:8px;font-size:9px}}
